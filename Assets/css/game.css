@@ -1,0 +1,197 @@
+css
+/* ========================================
+   Game Page
+   ใช้ร่วมกันกับหน้าโจทย์ทุกเกม
+   ======================================== */
+
+body.game-page {
+    background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
+    min-height: 100vh;
+    font-family: "Mali", "Segoe UI", Tahoma, sans-serif;
+    padding: 30px 0;
+}
+
+.game-card {
+    background: rgba(255, 255, 255, 0.96);
+    border-radius: 24px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+    padding: 30px;
+    max-width: 520px;
+    width: 100%;
+    margin: auto;
+    text-align: center;
+}
+
+.game-title {
+    font-weight: 700;
+    color: #2c3e50;
+    margin-top: 0;
+}
+
+.game-description {
+    color: #777;
+    margin-bottom: 20px;
+}
+
+.score-board {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #2c3e50;
+    background: #f8f9fa;
+    padding: 12px 15px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.score-value {
+    color: #28a745;
+}
+
+.question-box {
+    background: #eef6ff;
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.question-text {
+    font-size: 24px;
+    font-weight: 700;
+    color: #333;
+    margin: 0 0 20px;
+}
+
+.question-images {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    min-height: 90px;
+    align-items: center;
+}
+
+.question-images span {
+    font-size: 48px;
+    line-height: 1.2;
+}
+
+.choices-area {
+    margin-top: 15px;
+}
+
+.choice-btn {
+    width: 100%;
+    font-size: 20px;
+    font-weight: 700;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 12px !important;
+    transition: all 0.2s ease;
+}
+
+.choice-btn:hover {
+    transform: scale(1.02);
+}
+
+.choice-btn:disabled {
+    cursor: not-allowed;
+}
+
+.result-message {
+    min-height: 28px;
+    margin: 15px 0;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+
+/* ========================================
+   Feedback Image
+   รูปแสดงความรู้สึกหลังตอบ
+   ======================================== */
+
+.feedback-image {
+    min-height: 120px;
+    margin: 10px 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.feedback-image img {
+    width: 120px;
+    height: 120px;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+
+/* ========================================
+   Back Button
+   ======================================== */
+
+.back-btn {
+    margin-top: 10px;
+}
+
+
+/* ========================================
+   Game Finished
+   ======================================== */
+
+.game-finished {
+    padding: 20px 0;
+}
+
+.game-finished .emoji {
+    font-size: 70px;
+}
+
+.game-finished h3 {
+    font-weight: 700;
+}
+
+
+/* ========================================
+   Responsive
+   ======================================== */
+
+@media (max-width: 576px) {
+
+    body.game-page {
+        padding: 15px 0;
+    }
+
+    .game-card {
+        padding: 20px 15px;
+        border-radius: 18px;
+    }
+
+    .score-board {
+        font-size: 14px;
+    }
+
+    .question-text {
+        font-size: 21px;
+    }
+
+    .question-images span {
+        font-size: 40px;
+    }
+
+    .feedback-image {
+        min-height: 100px;
+    }
+
+    .feedback-image img {
+        width: 100px;
+        height: 100px;
+    }
+}
+body.game-page {
+    background-color: #e3f2fd !important; /* ถ้าพื้นหลังเปลี่ยนเป็นสีฟ้าอ่อน แสดงว่าโหลด CSS ติดแล้ว */
+}

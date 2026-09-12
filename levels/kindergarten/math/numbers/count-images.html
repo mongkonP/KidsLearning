@@ -1,0 +1,80 @@
+
+<!doctype html>
+<html lang="th">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>นับรูปภาพ | โจทย์สนุก</title>
+
+    <link rel="stylesheet" href="../../../../bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../../../../Assets/css/style.css">
+    <link rel="stylesheet" href="../../../../Assets/css/game.css">
+</head>
+
+<body class="game-page">
+
+<div class="container">
+
+    <div class="game-card">
+
+        <h2 class="game-title">🔢 นับรูปภาพ</h2>
+
+        <p class="game-description">
+            นับจำนวนสิ่งของ แล้วเลือกตัวเลขที่ถูกต้อง
+        </p>
+
+        <div class="score-board">
+
+            <span>
+                คะแนน:
+                <span id="score" class="score-value">0</span>
+            </span>
+
+            <span>
+                ข้อที่:
+                <span id="round">1</span>/<span id="totalRound">5</span>
+            </span>
+
+            <span>
+                ตอบถูก:
+                <span id="correctCount" class="score-value">0</span>
+            </span>
+
+        </div>
+
+        <div class="question-box">
+
+            <p class="question-text" id="questionText">
+                มีแอปเปิลกี่ลูก?
+            </p>
+
+            <div id="questionImages" class="question-images"></div>
+
+        </div>
+
+        <div id="choicesArea" class="choices-area"></div>
+
+        <!-- ภาพแสดงผลว่าตอบถูกหรือตอบผิด -->
+        <div id="feedbackImage" class="feedback-image"></div>
+
+        <!-- ข้อความแสดงผล -->
+        <div id="resultMessage" class="result-message"></div>
+
+        <button
+            class="btn btn-default back-btn"
+            type="button"
+            onclick="goBack()">
+            ⬅ กลับหน้าเมนู
+        </button>
+
+    </div>
+
+</div>
+
+<script src="../../../../Assets/js/count-images.js"></script>
+
+</body>
+</html>
+
