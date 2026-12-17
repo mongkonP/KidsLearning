@@ -5,7 +5,7 @@
     const topics = {
         numbers: {
             title: "จำนวน 0–100 และค่าประจำหลัก",
-            templates: [countToTen, countToTwenty, countWithoutCountingSmall, countWithoutCountingLarge, countBundlesTo100, countByTens, arabicToThai, thaiToArabic, arabicToThai100, thaiToArabic100, numberInDailyLife, tensAndOnes, expandedForm, placeValueTo100, expandedFormTo100, reverseExpandedForm]
+            templates: [countToTen, countToTwenty, countWithoutCountingSmall, countWithoutCountingLarge, countBundlesTo100, countByTens, arabicToThai, thaiToArabic, arabicToThai100, thaiToArabic100, numberInDailyLife, evenOrOdd, tensAndOnes, expandedForm, placeValueTo100, expandedFormTo100, reverseExpandedForm]
         },
         relations: {
             title: "เปรียบเทียบและเรียงลำดับ 0–100",
@@ -37,7 +37,7 @@
         },
         subtraction: {
             title: "การลบจำนวนไม่เกิน 20",
-            templates: [subtractNumbers, subtractByRemoval, subtractByComparison, subtractZero, subtractTenFrame, subtractOnNumberLine, subtractionSignInEquation, countUpToDifference, subtractThreeToTwenty, missingSubtrahend, subtractionStory]
+            templates: [subtractNumbers, subtractWithinTen, subtractByRemoval, subtractByComparison, subtractZero, subtractTenFrame, subtractOnNumberLine, subtractionSignInEquation, countUpToDifference, subtractThreeToTwenty, missingSubtrahend, subtractionStory]
         },
         "subtraction-100": {
             title: "การลบจำนวนไม่เกิน 100",
@@ -73,7 +73,7 @@
         },
         length: {
             title: "การวัดความยาวและความสูง",
-            templates: [nonstandardLength, compareNonstandardLength, compareLengths, measureCentimeters, measureHeightCentimeters, estimateCentimeters, measureMeters, compareCentimetersAndMeters, lengthWordProblem, lengthHeightProblem]
+            templates: [nonstandardLength, nonstandardHeight, compareNonstandardLength, compareLengths, compareHeightCentimeters, measureCentimeters, measureHeightCentimeters, measureHeightMeters, estimateCentimeters, measureMeters, compareCentimetersAndMeters, lengthWordProblem, lengthHeightProblem]
         }
     };
 
@@ -139,6 +139,16 @@
         );
     }
 
+    function nonstandardHeight(rng) {
+        const blocks = randomInt(2, 8, rng);
+        return numericQuestion(
+            `ตู้หนังสือสูงเท่ากับ ${"🧱 ".repeat(blocks)}\nถ้าบล็อกหนึ่งก้อนแทน 1 หน่วย ตู้หนังสือสูงกี่หน่วย?`,
+            blocks,
+            `นับบล็อกที่วางซ้อนกันได้ ${blocks} ก้อน`,
+            rng, 0, 10
+        );
+    }
+
     function additionSignInEquation(rng) {
         const first = randomInt(0, 9, rng);
         const second = randomInt(0, 10 - first, rng);
@@ -147,6 +157,19 @@
             "+",
             `รวม ${first} กับ ${second} จึงใช้เครื่องหมายบวก`,
             ["+", "-", "="], rng
+        );
+    }
+
+    function compareHeightCentimeters(rng) {
+        const first = randomInt(30, 100, rng);
+        let second = randomInt(30, 100, rng);
+        while (second === first) second = randomInt(30, 100, rng);
+        const answer = first > second ? "ต้นไม้ A" : "ต้นไม้ B";
+        return textQuestion(
+            `ต้นไม้ A สูง ${first} เซนติเมตร และต้นไม้ B สูง ${second} เซนติเมตร\nต้นไม้ใดสูงกว่า?`,
+            answer,
+            `${Math.max(first, second)} เซนติเมตรสูงกว่า ${Math.min(first, second)} เซนติเมตร`,
+            ["ต้นไม้ A", "ต้นไม้ B"], rng
         );
     }
 
@@ -234,6 +257,18 @@
             value,
             `เลขไทย ${thaiDigits(value)} มีค่าเท่ากับ ${value}`,
             rng, 0, 100
+        );
+    }
+
+    function evenOrOdd(rng) {
+        const value = randomInt(0, 100, rng);
+        const answer = value % 2 === 0 ? "จำนวนคู่" : "จำนวนคี่";
+        return textQuestion(
+            `จำนวน ${value} เป็นจำนวนคู่หรือจำนวนคี่?`,
+            answer,
+            `${value} ${value % 2 === 0 ? "หารด้วย 2 ลงตัว จึงเป็นจำนวนคู่" : "หารด้วย 2 เหลือเศษ 1 จึงเป็นจำนวนคี่"}`,
+            ["จำนวนคู่", "จำนวนคี่"],
+            rng
         );
     }
 
@@ -512,6 +547,18 @@
             answer,
             `${first} เอาออก ${second} เหลือ ${answer}`,
             rng, 0, 20
+        );
+    }
+
+    function subtractWithinTen(rng) {
+        const first = randomInt(0, 10, rng);
+        const second = randomInt(0, first, rng);
+        const answer = first - second;
+        return numericQuestion(
+            `${first} - ${second} = □\nหาผลลบเมื่อจำนวนไม่เกิน 10`,
+            answer,
+            `${first} เอาออก ${second} เหลือ ${answer}`,
+            rng, 0, 10
         );
     }
 
@@ -1729,7 +1776,7 @@
 
     function pictureChartText(data) {
         return `หนึ่งรูปแทน 1 หน่วย\n${data.map(row =>
-            `${row.name}: ${row.icon.repeat(row.count)} (${row.count})`
+            `${row.name}: ${row.icon.repeat(row.count)}`
         ).join("\n")}`;
     }
 
@@ -2014,6 +2061,17 @@
             height,
             `ความสูงที่วัดได้คือ ${height} เซนติเมตร`,
             rng, 0, 100
+        );
+    }
+
+    function measureHeightMeters(rng) {
+        const height = randomInt(1, 10, rng);
+        const object = rng() < 0.5 ? "ต้นไม้" : "เสาธง";
+        return numericQuestion(
+            `${object}สูง ${height} เมตร\n${object}สูงกี่เมตร?`,
+            height,
+            `ความสูงที่วัดได้คือ ${height} เมตร`,
+            rng, 0, 10
         );
     }
 
