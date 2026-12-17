@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="th">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>โจทย์คณิตศาสตร์ ประถม 1 | โจทย์สนุก</title>
+    <link rel="stylesheet" href="../../Assets/css/primary-1.css">
+</head>
+<body>
+    <main class="page-shell">
+        <a class="back-link" href="index.html">← กลับไปเลือกชุดโจทย์</a>
+        <section class="quiz-card" aria-labelledby="topicTitle">
+            <p class="eyebrow">ประถม 1 · คณิตศาสตร์</p>
+            <h1 id="topicTitle">โจทย์คณิตศาสตร์</h1>
+            <p class="quiz-description">เลือกคำตอบที่ถูกต้อง มีโจทย์ใหม่ทุกครั้งที่เริ่มเล่น</p>
+            <div class="score-board" aria-label="ความคืบหน้า">
+                <span>คะแนน <strong id="score">0</strong></span>
+                <span>ข้อ <strong id="round">1</strong>/<strong id="totalRound">5</strong></span>
+                <span>ตอบถูก <strong id="correctCount">0</strong></span>
+            </div>
+            <section class="question-panel" aria-live="polite">
+                <p id="questionText" class="question-text"></p>
+                <p id="explanation" class="explanation"></p>
+            </section>
+            <div id="choicesArea" class="choices-area"></div>
+            <p id="resultMessage" class="result-message" aria-live="assertive"></p>
+            <button id="restartButton" class="restart-button" type="button" hidden>เล่นอีกครั้ง</button>
+        </section>
+    </main>
+    <script src="../../Assets/js/primary-1-questions.js"></script>
+</body>
+</html>
