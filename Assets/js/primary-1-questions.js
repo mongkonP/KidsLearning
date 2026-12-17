@@ -2166,6 +2166,26 @@
     root.Primary1Questions = api;
     if (typeof module !== "undefined" && module.exports) module.exports = api;
 
+    function renderPrompt(element, prompt, topic) {
+        const containsShapeSymbols = /[○△◯◇☆●▲▭⬭]/.test(prompt);
+        if (topic === "geometry" || containsShapeSymbols || !prompt.includes("□")) {
+            element.textContent = prompt;
+            return;
+        }
+
+        element.replaceChildren();
+        prompt.split(/(□)/).forEach(part => {
+            if (part === "□") {
+                const blank = document.createElement("span");
+                blank.className = "answer-blank";
+                blank.textContent = part;
+                element.appendChild(blank);
+            } else {
+                element.appendChild(document.createTextNode(part));
+            }
+        });
+    }
+
     function startGame() {
         const params = new URLSearchParams(root.location.search);
         const topicKey = params.get("topic") || "numbers";
@@ -2202,7 +2222,7 @@
             document.getElementById("round").textContent = String(currentRound + 1);
             document.getElementById("score").textContent = String(score);
             document.getElementById("correctCount").textContent = String(score);
-            questionElement.textContent = question.prompt;
+            renderPrompt(questionElement, question.prompt, topic);
             explanationElement.textContent = "";
             resultElement.textContent = "";
             resultElement.className = "result-message";

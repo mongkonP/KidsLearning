@@ -126,6 +126,20 @@ body {
     white-space: pre-line;
 }
 
+.question-text .answer-blank {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    margin: 0 0.12em;
+    border: 0.06em solid #176b94;
+    border-radius: 0.08em;
+    color: transparent;
+    font-size: 1.6em;
+    line-height: 1;
+    text-align: center;
+    vertical-align: -0.12em;
+}
+
 .explanation {
     margin: 14px 0 0;
     color: #38536b;

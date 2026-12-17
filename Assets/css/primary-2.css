@@ -78,6 +78,7 @@ button, input, select { font: inherit; }
 .p2-progress { margin: 8px 0 20px; color: #547086; font-weight: 700; }
 .p2-question { padding: 20px; border-radius: 16px; background: #f5f9fc; }
 .p2-prompt { margin: 0; white-space: pre-line; font-size: clamp(1.15rem, 3vw, 1.45rem); line-height: 1.8; }
+.p2-prompt .answer-blank { display: inline-block; width: 1em; height: 1em; margin: 0 .12em; border: .06em solid #176b94; border-radius: .08em; color: transparent; font-size: 1.6em; line-height: 1; text-align: center; vertical-align: -.12em; }
 .p2-visual { display: flex; justify-content: center; padding-top: 12px; }
 .p2-visual svg { width: min(100%, 260px); height: auto; }
 .p2-explanation { margin: 8px 0 0; color: #587388; white-space: pre-line; }

@@ -1475,6 +1475,26 @@
     root.Primary2Questions = api;
     if (typeof module !== "undefined" && module.exports) module.exports = api;
 
+    function renderPrompt(element, prompt, topic) {
+        const containsShapeSymbols = /[○△◯◇☆●▲▭⬭]/.test(prompt);
+        if (topic === "geometry" || containsShapeSymbols || !prompt.includes("□")) {
+            element.textContent = prompt;
+            return;
+        }
+
+        element.replaceChildren();
+        prompt.split(/(□)/).forEach(part => {
+            if (part === "□") {
+                const blank = document.createElement("span");
+                blank.className = "answer-blank";
+                blank.textContent = part;
+                element.appendChild(blank);
+            } else {
+                element.appendChild(document.createTextNode(part));
+            }
+        });
+    }
+
     function createSvgElement(tag, attributes) {
         const element = document.createElementNS("http://www.w3.org/2000/svg", tag);
         Object.keys(attributes).forEach(key => element.setAttribute(key, attributes[key]));
@@ -1524,7 +1544,7 @@
         const progress = document.getElementById("progress");
         const topic = new URLSearchParams(root.location.search).get("topic");
         title.textContent = (topics[topic] || topics.numbers).title;
-        prompt.textContent = question.prompt;
+        renderPrompt(prompt, question.prompt, topic);
         explanation.textContent = "";
         result.textContent = "";
         answers.replaceChildren();
